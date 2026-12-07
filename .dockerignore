@@ -1,0 +1,8 @@
+.git
+.venv
+tmp
+dashboard/node_modules
+dashboard/dist
+outputs
+docs
+*.zip

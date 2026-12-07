@@ -1,0 +1,15 @@
+check,affected,decision
+Exact duplicate rows,0.0,No removal required
+Missing Pressure_PSI,0.0,No imputation needed in source
+Missing Flow_Rate_Lmin,0.0,No imputation needed in source
+Missing Temperature_C,0.0,No imputation needed in source
+Missing Vibration_mms,0.0,No imputation needed in source
+Missing RPM,0.0,No imputation needed in source
+Missing Operational_Hours_h,0.0,No imputation needed in source
+IQR outliers Pressure_PSI,42.0,Retain: extremes may represent leak signals; not established errors
+IQR outliers Flow_Rate_Lmin,34.0,Retain: extremes may represent leak signals; not established errors
+IQR outliers Temperature_C,47.0,Retain: extremes may represent leak signals; not established errors
+IQR outliers Vibration_mms,36.0,Retain: extremes may represent leak signals; not established errors
+IQR outliers RPM,23.0,Retain: extremes may represent leak signals; not established errors
+IQR outliers Operational_Hours_h,0.0,Retain: extremes may represent leak signals; not established errors
+Timestamps and chronology,,No date column supplied; no seven-month claim or temporal features

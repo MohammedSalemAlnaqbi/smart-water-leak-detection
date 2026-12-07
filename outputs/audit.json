@@ -1,0 +1,222 @@
+{
+  "source": "https://www.kaggle.com/datasets/talha97s/smart-water-leak-detection-dataset",
+  "licence": "MIT (Kaggle metadata)",
+  "sha256": "e78cac1ddb337026e8af4214ee403b31e4ca6e29cfbd40089c6582cc82ca8e9d",
+  "raw_rows": 5000,
+  "raw_columns": 13,
+  "prepared_rows": 5000,
+  "raw_predictor_columns": 12,
+  "model_feature_count": 6,
+  "features": [
+    "Pressure_PSI",
+    "Flow_Rate_Lmin",
+    "Temperature_C",
+    "Vibration_mms",
+    "RPM",
+    "Operational_Hours_h"
+  ],
+  "target": "Leakage_Flag",
+  "positive_labels": 323,
+  "negative_labels": 4677,
+  "missing_cells": 0,
+  "exact_duplicates": 0,
+  "time_coverage": "Not available: no timestamp column",
+  "synthetic": true,
+  "label_provenance": "Publisher states rule-based threshold labels; generator and exact rules not supplied",
+  "scope": "Synthetic pipeline sensor classification; not observed DEWA building consumption or future leak forecasting",
+  "profile": [
+    {
+      "column": "Pressure_PSI",
+      "type": "float64",
+      "missing": 0,
+      "unique": 5000,
+      "min": 27.58732659930927,
+      "max": 99.26237706436326
+    },
+    {
+      "column": "Flow_Rate_Lmin",
+      "type": "float64",
+      "missing": 0,
+      "unique": 5000,
+      "min": 21.163996225724865,
+      "max": 132.93582781355727
+    },
+    {
+      "column": "Temperature_C",
+      "type": "float64",
+      "missing": 0,
+      "unique": 5000,
+      "min": 83.122104499112,
+      "max": 117.14455239004108
+    },
+    {
+      "column": "Vibration_mms",
+      "type": "float64",
+      "missing": 0,
+      "unique": 5000,
+      "min": 1.0718123353797016,
+      "max": 5.239542125512879
+    },
+    {
+      "column": "RPM",
+      "type": "float64",
+      "missing": 0,
+      "unique": 5000,
+      "min": 903.4740454687684,
+      "max": 3083.405018844701
+    },
+    {
+      "column": "Operational_Hours_h",
+      "type": "int64",
+      "missing": 0,
+      "unique": 3819,
+      "min": 1000.0,
+      "max": 9998.0
+    },
+    {
+      "column": "Zone",
+      "type": "str",
+      "missing": 0,
+      "unique": 5,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "Block",
+      "type": "str",
+      "missing": 0,
+      "unique": 5,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "Pipe",
+      "type": "str",
+      "missing": 0,
+      "unique": 5,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "Location_Code",
+      "type": "str",
+      "missing": 0,
+      "unique": 125,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "Latitude",
+      "type": "float64",
+      "missing": 0,
+      "unique": 5000,
+      "min": 25.081388808371816,
+      "max": 25.291945353486263
+    },
+    {
+      "column": "Longitude",
+      "type": "float64",
+      "missing": 0,
+      "unique": 5000,
+      "min": 55.14601515815271,
+      "max": 55.31281728311812
+    },
+    {
+      "column": "Leakage_Flag",
+      "type": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "cleaning_log": [
+    {
+      "check": "Exact duplicate rows",
+      "affected": 0,
+      "decision": "No removal required"
+    },
+    {
+      "check": "Missing Pressure_PSI",
+      "affected": 0,
+      "decision": "No imputation needed in source"
+    },
+    {
+      "check": "Missing Flow_Rate_Lmin",
+      "affected": 0,
+      "decision": "No imputation needed in source"
+    },
+    {
+      "check": "Missing Temperature_C",
+      "affected": 0,
+      "decision": "No imputation needed in source"
+    },
+    {
+      "check": "Missing Vibration_mms",
+      "affected": 0,
+      "decision": "No imputation needed in source"
+    },
+    {
+      "check": "Missing RPM",
+      "affected": 0,
+      "decision": "No imputation needed in source"
+    },
+    {
+      "check": "Missing Operational_Hours_h",
+      "affected": 0,
+      "decision": "No imputation needed in source"
+    },
+    {
+      "check": "IQR outliers Pressure_PSI",
+      "affected": 42,
+      "decision": "Retain: extremes may represent leak signals; not established errors"
+    },
+    {
+      "check": "IQR outliers Flow_Rate_Lmin",
+      "affected": 34,
+      "decision": "Retain: extremes may represent leak signals; not established errors"
+    },
+    {
+      "check": "IQR outliers Temperature_C",
+      "affected": 47,
+      "decision": "Retain: extremes may represent leak signals; not established errors"
+    },
+    {
+      "check": "IQR outliers Vibration_mms",
+      "affected": 36,
+      "decision": "Retain: extremes may represent leak signals; not established errors"
+    },
+    {
+      "check": "IQR outliers RPM",
+      "affected": 23,
+      "decision": "Retain: extremes may represent leak signals; not established errors"
+    },
+    {
+      "check": "IQR outliers Operational_Hours_h",
+      "affected": 0,
+      "decision": "Retain: extremes may represent leak signals; not established errors"
+    },
+    {
+      "check": "Timestamps and chronology",
+      "affected": null,
+      "decision": "No date column supplied; no seven-month claim or temporal features"
+    }
+  ],
+  "split": {
+    "train": {
+      "rows": 3011,
+      "positive": 185,
+      "locations": 75
+    },
+    "validation": {
+      "rows": 1000,
+      "positive": 70,
+      "locations": 25
+    },
+    "test": {
+      "rows": 989,
+      "positive": 68,
+      "locations": 25
+    }
+  }
+}

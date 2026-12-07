@@ -1,0 +1,28 @@
+# Verification record
+
+Verification performed locally on Windows with Python 3.12.14. Exact Python packages are recorded in `requirements-lock.txt` and core model versions in `outputs/metrics.json`. Node dependencies are locked in `dashboard/package-lock.json`.
+
+| Check | Result |
+|---|---|
+| Full Python training pipeline | Passed; data, models, metrics, predictions and figures generated |
+| Python test suite | 7 passed |
+| Cleaning behavior | Tested exact duplicate removal and idempotence; invalid labels and infinities rejected |
+| Evaluation separation | Tested no row or simulated location-code overlap |
+| Saved model | Fresh predictions match saved exported scores |
+| API | Summary, filter combinations, empty result, CSV, input validation, range warnings and inference passed |
+| Dashboard unit test | 1 passed |
+| React production build | Passed; Vite generated production assets |
+| Notebook | Every cell executed locally in a Jupyter kernel without errors |
+| Notebook/local consistency | Test metric objects match exactly |
+| Live browser | Dashboard loaded through FastAPI; zone and alert filters returned expected counts; normal and possible-leak inference verified |
+| Responsive review | Mobile 390px, desktop 1280px and default panel reviewed; temporary viewport reset |
+| Report PDF | Generated from the same authored prose and results; pages rendered for visual review |
+| Word rendering | Packaged renderer attempted; bundled LibreOffice executable unavailable |
+| Hosted Colab | Not executed on Google's hosted runtime; self-contained notebook and instructions supplied |
+| Docker / public hosting | Configuration supplied; image build and deployment not executed |
+
+Windows sandbox restrictions blocked the socket used by the API test client and local Jupyter kernel. Both tests were rerun with approved unsandboxed execution. This was an environment restriction rather than a model/API defect. Notebook testing found a missing-parent import error in the local download branch; it was corrected and the complete notebook rerun successfully.
+
+The report PDF is the inspected reference layout. The editable DOCX is a review copy and needs a pagination check in Word before submission. No claim is made that it was visually inspected in native Word. The presentation is rendered and package-validated; native PowerPoint editing was not exercised. Test-library output included a Starlette deprecation warning; requests passed. Vite reported a bundle-size advisory for the chart library, not a failed build.
+
+No tests establish real-world leak accuracy or actual ROI. Those require independent field evidence.

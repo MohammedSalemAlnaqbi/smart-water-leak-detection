@@ -1,0 +1,10 @@
+{
+  "main_prose_words": 5977,
+  "excludes": [
+    "executive summary",
+    "references",
+    "appendices",
+    "tables and captions"
+  ],
+  "status": "Review draft; reconcile cover and faculty feedback before submission"
+}
