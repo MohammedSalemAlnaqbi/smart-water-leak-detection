@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest
+httpx
+nbformat
+nbclient
+ipykernel
+python-docx
+reportlab

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+dashboard/node_modules/
+dashboard/dist/
+.ipynb_checkpoints/
+tmp/
+scripts/slidebuild/node_modules/
+*.zip
+data/raw/metadata.json
+outputs/models/*.joblib
