@@ -35,3 +35,5 @@ No tests establish real-world leak accuracy or actual ROI. Those require indepen
 Container details are recorded in `DOCKER_SMOKE.json`. The temporary test container listened only on localhost port 8001 and was stopped after testing. The image remains available locally as `smart-water-project:streamlit`. The Docker CLI required unsandboxed access to the local Docker engine.
 
 GitHub CI initially collected the standalone notebook runner as a pytest module and lacked its locally registered kernel. Test discovery now targets `tests/`; the notebook runner creates a temporary kernel specification using the current interpreter and executes as an explicit separate CI step.
+
+The Linux CI suite passed all nine tests. Notebook metric comparison allows 1e-12 floating-point tolerance across platforms, while confusion matrices, row counts and thresholds remain exact. Differences beyond this tolerance print the metric name and values and fail the check.

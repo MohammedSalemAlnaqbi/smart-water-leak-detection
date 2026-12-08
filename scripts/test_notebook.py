@@ -1,6 +1,7 @@
 """Execute the notebook with the current Python, without installing a user kernel."""
 from pathlib import Path
 import json
+import math
 import os
 import shutil
 import sys
@@ -32,8 +33,19 @@ def main():
     nbformat.write(notebook, ROOT / 'colab/Smart_Water_Leak_Detection.executed.ipynb')
     local = json.loads((ROOT / 'results/metrics.json').read_text())
     executed = json.loads((scratch / 'results/metrics.json').read_text())
-    assert local['test'] == executed['test'], 'Notebook and local test metrics differ'
-    print('All notebook cells executed without errors. Notebook and local metrics match exactly.')
+    def compare(expected, actual, label='test'):
+        if isinstance(expected, dict):
+            assert expected.keys() == actual.keys(), label
+            for key in expected:
+                compare(expected[key], actual[key], label + '.' + key)
+        elif isinstance(expected, list):
+            assert expected == actual, f'{label}: {expected} != {actual}'
+        elif isinstance(expected, float) and not label.endswith('.threshold'):
+            assert math.isclose(expected, actual, rel_tol=1e-12, abs_tol=1e-12), f'{label}: {expected} != {actual}'
+        else:
+            assert expected == actual, f'{label}: {expected} != {actual}'
+    compare(local['test'], executed['test'])
+    print('All notebook cells executed without errors. Notebook metrics match the saved results (floating-point tolerance 1e-12; counts exact).')
 
 if __name__ == '__main__':
     main()
