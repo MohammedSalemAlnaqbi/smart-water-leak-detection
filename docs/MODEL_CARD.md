@@ -4,7 +4,7 @@ Purpose: educational demonstration of binary classification of synthetic pipelin
 
 Source: public Kaggle dataset by Talha97s, synthetic inputs with rule-generated labels. Six sensors feed the model; no geographic or identifier feature is used. All 5,000 valid observations retained. Refer to `DATA_AND_CLEANING.md` and `data/SOURCE.md` for provenance and split details.
 
-Model: XGBoost, 150 estimators, depth 3, learning rate 0.08, subsample 0.9, seed 42, histogram trees, two CPU threads. Median imputation belongs to the training pipeline. Threshold 0.5 selected from nine candidate thresholds using validation F1, with recall and closeness to 0.5 as tie-breakers. Exact fitted object: `outputs/models/xgboost.joblib`.
+Model: XGBoost, 150 estimators, depth 3, learning rate 0.08, subsample 0.9, seed 42, histogram trees, two CPU threads. Median imputation belongs to the training pipeline. Threshold 0.5 selected from nine candidate thresholds using validation F1, with recall and closeness to 0.5 as tie-breakers. Exact fitted object: `models/xgboost.joblib`.
 
 | Test metric | XGBoost | Depth-three tree |
 |---|---:|---:|

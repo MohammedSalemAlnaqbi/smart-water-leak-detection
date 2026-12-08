@@ -9,4 +9,6 @@ tmp/
 scripts/slidebuild/node_modules/
 *.zip
 data/raw/metadata.json
-outputs/models/*.joblib
+.streamlit/secrets.toml
+.env
+.env.*

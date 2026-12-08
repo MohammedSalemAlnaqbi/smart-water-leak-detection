@@ -178,7 +178,9 @@ The main analytical contribution is a transparent and runnable demonstration tha
 
 The proposed service is a decision-support queue for a maintenance supervisor. Incoming validated telemetry would pass through a versioned model and create a possible-leak score. A supervisor would review the reading with equipment context and request investigation when warranted. A technician would record the observed cause and any repair. Those outcomes would feed future evaluation. The prototype demonstrates the score and review interface only. It does not connect sensors, create work orders, close valves or automatically notify customers.
 
-The React dashboard presents fixed held-out test metrics, model comparisons, a pressure-flow scatter plot, permutation importance and a paginated inspection table. Filters select simulated zone, split and prediction status. A threshold slider changes exploratory classifications without rewriting the frozen test evaluation. CSV export preserves the selected records. A separate form scores one six-feature reading at the trained threshold. Clear synthetic-data labels remain visible so a user can distinguish demonstration results from genuine network monitoring.
+The supplementary React dashboard presents fixed held-out test metrics, model comparisons, a pressure-flow scatter plot, permutation importance and a paginated inspection table. Filters select simulated zone, split and prediction status. A threshold slider changes exploratory classifications without rewriting the frozen test evaluation. CSV export preserves the selected records. A separate form scores one six-feature reading at the trained threshold. Clear synthetic-data labels remain visible so a user can distinguish demonstration results from genuine network monitoring.
+
+The Streamlit dashboard adds a model selector, prediction form, explorer and document downloads. Both interfaces load saved results without retraining and share six-feature inference logic. The repository separates source, Colab, data, models, results and reports.
 
 ### 5.2 Recommendation one and two
 

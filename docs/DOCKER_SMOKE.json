@@ -1,5 +1,5 @@
 {
-  "image": "smart-water-project:323d546",
+  "image": "smart-water-project:streamlit",
   "result": "passed",
   "checks": [
     "container readiness",

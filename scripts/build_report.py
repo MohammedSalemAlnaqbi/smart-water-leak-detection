@@ -11,7 +11,7 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from xml.sax.saxutils import escape
 
-ROOT=Path(__file__).resolve().parents[1]; DOCS=ROOT/'docs'; OUT=ROOT/'outputs'
+ROOT=Path(__file__).resolve().parents[1]; DOCS=ROOT/'report'; OUT=ROOT/'results'
 text=(DOCS/'report_source.md').read_text(encoding='utf8')
 audit=json.loads((OUT/'audit.json').read_text());metrics=json.loads((OUT/'metrics.json').read_text())
 word_count=len(re.findall(r'\b[\w-]+\b',text.split('## 1 Introduction')[1].split('## References')[0]))
@@ -97,7 +97,7 @@ for block in text.split('\n\n'):
     if block.startswith('### 3.1 '):
         table('Table 1 Data framework',['Item','Project decision'],[
             ['Source and owner','Talha97s, Kaggle Smart Water Leak Detection Dataset'],['Licence and classification','MIT in publisher metadata; public synthetic source'],
-            ['Fields','Six sensor inputs; Leakage_Flag target; location used for group splitting and filters'],['Quality','Check missingness, uniqueness, ranges, units and label validity'],['Privacy','No real customer data; GPS locations are simulated'],['Lineage','Original unit-labelled CSV retained; SHA-256 in outputs/audit.json']], [115,350])
+            ['Fields','Six sensor inputs; Leakage_Flag target; location used for group splitting and filters'],['Quality','Check missingness, uniqueness, ranges, units and label validity'],['Privacy','No real customer data; GPS locations are simulated'],['Lineage','Original unit-labelled CSV retained; SHA-256 in results/audit.json']], [115,350])
     if block.startswith('### 3.3 '):
         table('Table 2 Input features',['Feature','Unit','Role'],[[f,u,'Sensor input'] for f,u in zip(audit['features'],['PSI','L/min','C','mm/s','RPM','hours'])],[205,70,190])
     if block.startswith('### 3.4 '):

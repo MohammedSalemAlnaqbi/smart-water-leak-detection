@@ -45,8 +45,8 @@ def test_metric_meanings():
 
 def test_saved_predictions_reproduce_model(raw):
     import joblib
-    bundle=joblib.load(ROOT/'outputs/models/xgboost.joblib')
-    saved=pd.read_csv(ROOT/'outputs/predictions.csv')
+    bundle=joblib.load(ROOT/'models/xgboost.joblib')
+    saved=pd.read_csv(ROOT/'results/predictions.csv')
     np.testing.assert_allclose(bundle['model'].predict_proba(saved[FEATURES])[:,1],saved.leak_probability,rtol=1e-6)
 
 def test_api_predict_filter_export_and_validation(raw):
