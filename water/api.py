@@ -10,18 +10,19 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
 from water.pipeline import ROOT, FEATURES
+from src.predict import predict_reading
 
 app = FastAPI(title='Water Leak Research Prototype', version='1.0.0')
 
 @lru_cache
 def bundle():
-    path=ROOT/'outputs/models/xgboost.joblib'
+    path=ROOT/'models/xgboost.joblib'
     if not path.exists(): raise HTTPException(503,'Run python -m water.pipeline before starting the server')
     return joblib.load(path)
 
 @lru_cache
 def records():
-    path=ROOT/'outputs/predictions.csv'
+    path=ROOT/'results/predictions.csv'
     if not path.exists(): raise HTTPException(503,'Prediction data unavailable; run pipeline')
     return pd.read_csv(path)
 
@@ -35,12 +36,12 @@ class SensorReading(BaseModel):
     Operational_Hours_h: float = Field(ge=0, le=10000000)
 
 @app.get('/api/health')
-def health(): return {'status':'ok','model_ready':(ROOT/'outputs/models/xgboost.joblib').exists()}
+def health(): return {'status':'ok','model_ready':(ROOT/'models/xgboost.joblib').exists()}
 
 @app.get('/api/summary')
 def summary():
     try:
-        return {'audit':json.loads((ROOT/'outputs/audit.json').read_text()),'metrics':json.loads((ROOT/'outputs/metrics.json').read_text()),'zones':sorted(records().Zone.unique()),'zone_results':json.loads((ROOT/'outputs/zone_results.json').read_text())}
+        return {'audit':json.loads((ROOT/'results/audit.json').read_text()),'metrics':json.loads((ROOT/'results/metrics.json').read_text()),'zones':sorted(records().Zone.unique()),'zone_results':json.loads((ROOT/'results/zone_results.json').read_text())}
     except FileNotFoundError: raise HTTPException(503,'Run pipeline first')
 
 def filtered(zone, split, status, threshold):
@@ -66,11 +67,7 @@ def export(zone:str='all',split:str=Query('test',pattern='^(all|train|validation
 
 @app.post('/api/predict')
 def predict(reading:SensorReading):
-    b=bundle(); values=reading.model_dump(); frame=pd.DataFrame([values],columns=FEATURES)
-    probability=float(b['model'].predict_proba(frame)[0,1])
-    warnings=[f'{f} is outside the training range {lo:.2f} to {hi:.2f}' for f,(lo,hi) in b['ranges'].items() if not lo<=values[f]<=hi]
-    return {'leak_probability':probability,'predicted_leak':int(probability>=b['threshold']),'threshold':b['threshold'],
-            'warnings':warnings,'interpretation':'Synthetic-data model score, not a calibrated real-world leak probability. Investigate before action.'}
+    return predict_reading(reading.model_dump(),bundle=bundle())
 
 dist=ROOT/'dashboard/dist'
 if dist.exists(): app.mount('/',StaticFiles(directory=dist,html=True),name='dashboard')

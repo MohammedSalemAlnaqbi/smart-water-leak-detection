@@ -1,11 +1,13 @@
 # Verification record
 
-Verification performed locally on Windows with Python 3.12.14. Exact Python packages are recorded in `requirements-lock.txt` and core model versions in `outputs/metrics.json`. Node dependencies are locked in `dashboard/package-lock.json`.
+Verification performed locally on Windows with Python 3.12.14. Exact Python packages are recorded in `requirements-lock.txt` and core model versions in `results/metrics.json`. Node dependencies are locked in `dashboard/package-lock.json`.
 
 | Check | Result |
 |---|---|
 | Full Python training pipeline | Passed; data, models, metrics, predictions and figures generated |
-| Python test suite | 7 passed |
+| Python test suite | 9 passed |
+| Streamlit | AppTest passed for all three models, zone/status filters, positive/negative prediction and range warnings; fitting forbidden during app tests |
+| Streamlit browser | Four-tab dashboard rendered; explorer chart, counts and controls verified at 1280px |
 | Cleaning behavior | Tested exact duplicate removal and idempotence; invalid labels and infinities rejected |
 | Evaluation separation | Tested no row or simulated location-code overlap |
 | Saved model | Fresh predictions match saved exported scores |
@@ -30,4 +32,4 @@ The report PDF is the inspected reference layout. The editable DOCX is a review 
 
 No tests establish real-world leak accuracy or actual ROI. Those require independent field evidence.
 
-Container details are recorded in `DOCKER_SMOKE.json`. The temporary test container listened only on localhost port 8001 and was stopped after testing. The image remains available locally as `smart-water-project:323d546`. The Docker CLI required unsandboxed access to the local Docker engine.
+Container details are recorded in `DOCKER_SMOKE.json`. The temporary test container listened only on localhost port 8001 and was stopped after testing. The image remains available locally as `smart-water-project:streamlit`. The Docker CLI required unsandboxed access to the local Docker engine.

@@ -4,7 +4,16 @@ import nbformat as nbf
 ROOT=Path(__file__).resolve().parents[1]
 nb=nbf.v4.new_notebook()
 md=nbf.v4.new_markdown_cell; code=nbf.v4.new_code_cell
-pipeline=(ROOT/'water/pipeline.py').read_text(encoding='utf-8')
+import re
+parts=[]
+for source in ['config.py','preprocess.py','train.py']:
+    part=(ROOT/'src'/source).read_text(encoding='utf-8')
+    part=re.sub(r"^if __name__\s*==.*",'',part,flags=re.M).split('    audit, _, _ = prepare_dataset()')[0] if source=='preprocess.py' else part
+    part=re.sub(r"\nif __name__\s*==[^\n]*\n?(?:    [^\n]*\n?)*$",'\n',part)
+    part=re.sub(r"import sys\nfrom pathlib import Path\nif __package__ in \(None, ''\):\n    sys.path.insert\(0, str\(Path\(__file__\).resolve\(\).parents\[1\]\)\)\n",'',part)
+    part=re.sub(r'^from src\.[^\n]*\n','',part,flags=re.M)
+    parts.append(part)
+pipeline='\n'.join(parts)
 # The same code is visible in the notebook, so local and notebook paths cannot drift.
 pipeline=pipeline.replace('ROOT = Path(__file__).resolve().parents[1]', 'ROOT = PROJECT')
 pipeline=pipeline.replace("if __name__=='__main__': run()",'')
@@ -12,6 +21,8 @@ imports,rest=pipeline.split('def write_json',1)
 helpers,runbody=('def write_json'+rest).split('def run(root=ROOT):',1)
 nb.cells=[md('''# Smart water leak detection with XGBoost
 AIM 8920 research prototype. Run cells from top to bottom in Google Colab (CPU is sufficient).
+
+[Project repository](https://github.com/MohammedSalemAlnaqbi/smart-water-leak-detection). This notebook remains self-contained and requires no GitHub token.
 
 The source has **5,000 synthetic pipeline sensor records, 13 columns and no timestamps**. It does not establish seven months of consumption history or real DEWA performance. Six sensor features predict a rule-generated leakage label. We compare a majority baseline, a shallow tree and XGBoost.
 
@@ -55,9 +66,9 @@ display(pd.DataFrame(metrics['feature_importance']))
 print('Validation winner:', metrics['validation_winner'])
 from IPython.display import Image, display
 for name in ['distributions','correlation','confusion_matrix','importance']:
-    display(Image(filename=str(PROJECT/'outputs/figures'/f'{name}.png')))'''),
+    display(Image(filename=str(PROJECT/'results/figures'/f'{name}.png')))'''),
 md('## 8. Try a reading\nA model score is not a calibrated probability of an actual pipeline leak. The trained threshold gives a research classification.'),
-code('''saved = joblib.load(PROJECT/'outputs/models/xgboost.joblib')
+code('''saved = joblib.load(PROJECT/'models/xgboost.joblib')
 reading = pd.DataFrame([[60,80,100,3,2000,3000]], columns=FEATURES)
 score = float(saved['model'].predict_proba(reading)[0,1])
 print({'model_score':score, 'possible_leak':score >= saved['threshold'], 'threshold':saved['threshold']})'''),
@@ -72,6 +83,6 @@ else:
     files.download(archive)'''),
 md('## Limitations and next step\nThis demonstrates classification of synthetic telemetry, not future leak prediction or measured water savings. Actual building-meter history, verified leak events and maintenance outcomes are needed to validate the original DEWA application. The location split tests generalisation between simulated location codes only. A field pilot should compare the shallow tree and XGBoost, measure false alerts per inspection workload and validate whether earlier repairs save water.')]
 nb.metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python','version':'3.12'},'colab':{'name':'Smart_Water_Leak_Detection.ipynb'}}
-(ROOT/'notebooks').mkdir(exist_ok=True)
-nbf.write(nb,ROOT/'notebooks/Smart_Water_Leak_Detection.ipynb')
+(ROOT/'colab').mkdir(exist_ok=True)
+nbf.write(nb,ROOT/'colab/Smart_Water_Leak_Detection.ipynb')
 print('Notebook generated')

@@ -1,6 +1,6 @@
 # Verified data and cleaning update
 
-Source: Talha97s, Smart Water Leak Detection Dataset, Kaggle. Original file: `location_aware_gis_leakage_dataset_with_units.csv`. Downloaded for this project on 8 December 2026. Exact checksum and per-column audit: `outputs/audit.json`.
+Source: Talha97s, Smart Water Leak Detection Dataset, Kaggle. Original file: `location_aware_gis_leakage_dataset_with_units.csv`. Downloaded for this project on 8 December 2026. Exact checksum and per-column audit: `results/audit.json`.
 
 | Question | Verified answer |
 |---|---|
@@ -20,7 +20,7 @@ Source: Talha97s, Smart Water Leak Detection Dataset, Kaggle. Original file: `lo
 
 ## Preparation performed
 
-Validated schema, numeric types, finite values, nonnegative sensors, coordinate bounds and target values. Checked missing values and exact duplicates. Kept unusual but valid sensor values because they may represent leak signals. Recorded IQR counts and decisions in `outputs/cleaning_log.csv`. No filling or removal was needed for the original input. A training-only median imputer is present in the pipeline for reproducibility with future missing readings.
+Validated schema, numeric types, finite values, nonnegative sensors, coordinate bounds and target values. Checked missing values and exact duplicates. Kept unusual but valid sensor values because they may represent leak signals. Recorded IQR counts and decisions in `results/cleaning_log.csv`. No filling or removal was needed for the original input. A training-only median imputer is present in the pipeline for reproducibility with future missing readings.
 
 The two CSV files in the source archive are the same observations under different headings. They were not appended or treated as 10,000 independent readings. Coordinates and location identifiers are used for grouping and filtering, not as predictive inputs. No timestamps, consumption history or calendar features were invented.
 

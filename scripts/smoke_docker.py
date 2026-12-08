@@ -2,12 +2,12 @@
 import json,re,subprocess,time,urllib.request
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-IMAGE='smart-water-project:323d546'
+IMAGE='smart-water-project:streamlit'
 cid=None
 def get(path):
     with urllib.request.urlopen('http://127.0.0.1:8001'+path,timeout=5) as r:return r.read()
 try:
-    cid=subprocess.check_output(['docker','run','--rm','-d','--name','smart-water-check-323d546','-p','127.0.0.1:8001:8000',IMAGE],text=True).strip()
+    cid=subprocess.check_output(['docker','run','--rm','-d','--name','smart-water-check-streamlit','-p','127.0.0.1:8001:8000',IMAGE],text=True).strip()
     assert re.fullmatch(r'[a-f0-9]{64}',cid),'Unexpected container ID'
     for attempt in range(30):
         try:
@@ -20,7 +20,7 @@ try:
     assert len(assets)>=2
     for asset in assets:assert len(get(asset))>100
     summary=json.loads(get('/api/summary'));assert summary['audit']['raw_rows']==5000
-    expected=json.loads((ROOT/'outputs/metrics.json').read_text())['test']['xgboost']
+    expected=json.loads((ROOT/'results/metrics.json').read_text())['test']['xgboost']
     actual=summary['metrics']['test']['xgboost']
     assert expected['confusion_matrix']==actual['confusion_matrix']
     assert abs(expected['f1']-actual['f1'])<1e-10

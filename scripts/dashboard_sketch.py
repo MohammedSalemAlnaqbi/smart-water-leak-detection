@@ -6,7 +6,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 ROOT=Path(__file__).resolve().parents[1]
-m=json.loads((ROOT/'outputs/metrics.json').read_text())['test']['xgboost']
+m=json.loads((ROOT/'results/metrics.json').read_text())['test']['xgboost']
 fig,ax=plt.subplots(figsize=(12,7.5));ax.set_xlim(0,1200);ax.set_ylim(0,750);ax.axis('off');fig.patch.set_facecolor('#f3f6f6')
 def box(x,y,w,h,title,body='',fill='white',ink='#193238'):
     ax.add_patch(Rectangle((x,y),w,h,facecolor=fill,edgecolor='#b8cbcd',linewidth=1))
@@ -22,4 +22,4 @@ box(610,285,575,170,'What drives the model?','Validation feature permutation imp
 box(20,160,1165,105,'Inspection queue','Record   |   location   |   pressure   |   flow   |   model score   |   prediction   |   synthetic label\nPaginated records with CSV export')
 box(20,20,570,120,'Try one sensor reading','Six numeric inputs\nModel score, trained threshold and range warnings')
 box(610,20,575,120,'Evidence before deployment','Majority / decision tree / XGBoost comparison\nTest errors and synthetic-data limitations')
-fig.tight_layout();fig.savefig(ROOT/'outputs/figures/dashboard_sketch.png',dpi=160);plt.close(fig)
+fig.tight_layout();fig.savefig(ROOT/'results/figures/dashboard_sketch.png',dpi=160);plt.close(fig)
