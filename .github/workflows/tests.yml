@@ -11,6 +11,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
+      - run: python scripts/test_notebook.py
   react:
     runs-on: ubuntu-latest
     defaults:
