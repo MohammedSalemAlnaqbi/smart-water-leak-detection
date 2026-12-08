@@ -66,4 +66,4 @@ Regenerate the report with `python scripts/build_report.py` after installing `re
 
 ## Optional server deployment
 
-Build the React app, train the model and run `uvicorn water.api:app --host 0.0.0.0 --port 8000` in a Python host. A `Dockerfile` is included. No deployment has been made. This prototype uses public synthetic data and has no authentication or live sensor ingestion. Add access control, HTTPS, request limits, telemetry validation and operational review before connecting actual infrastructure. Do not load untrusted joblib files.
+Build the React app, train the model and run `uvicorn water.api:app --host 0.0.0.0 --port 8000` in a Python host. The included `Dockerfile` passed a local Linux build and HTTP smoke test. To run it: `docker build -t smart-water-project:local .` followed by `docker run --rm -p 127.0.0.1:8000:8000 smart-water-project:local`. No public deployment has been made. This prototype uses public synthetic data and has no authentication or live sensor ingestion. Add access control, HTTPS, request limits, telemetry validation and operational review before connecting actual infrastructure. Do not load untrusted joblib files.

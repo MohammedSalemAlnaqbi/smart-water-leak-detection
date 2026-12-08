@@ -6,6 +6,6 @@ One correction for the instructor: the CSV has no timestamps, so we cannot descr
 
 On 989 held-out test records, XGBoost detected 67 of 68 labelled leaks, with one missed leak and one false alert. Precision, recall and F1 are approximately 98.53%. A simple decision tree performed slightly better, and that comparison is included honestly.
 
-The notebook was executed end to end locally and reproduces the Python results. The dashboard and API were tested. The notebook is prepared for Google Colab; please run it once in your own Colab account before presenting. The Word report needs a final pagination and cover-details check. No public deployment has been made.
+The notebook was executed end to end locally and reproduces the Python results. The dashboard and API were tested, including a successful Linux Docker build and container check. The notebook is prepared for Google Colab; please run it once in your own Colab account before presenting. The Word report needs a final pagination and cover-details check. No public deployment has been made.
 
 Please also confirm with the instructor that the selected pipeline-sensor dataset is acceptable for the originally proposed building-consumption topic, and confirm the final report deadline in the LMS.

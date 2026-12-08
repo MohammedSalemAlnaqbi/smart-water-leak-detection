@@ -1,0 +1,16 @@
+{
+  "image": "smart-water-project:323d546",
+  "result": "passed",
+  "checks": [
+    "container readiness",
+    "built React HTML and assets",
+    "summary API",
+    "cross-platform test confusion matrix and F1",
+    "zone filtering",
+    "CSV export",
+    "live inference"
+  ],
+  "test_rows": 989,
+  "test_f1": 0.9852941176470589,
+  "public_deployment": false
+}

@@ -19,10 +19,15 @@ Verification performed locally on Windows with Python 3.12.14. Exact Python pack
 | Report PDF | Generated from the same authored prose and results; pages rendered for visual review |
 | Word rendering | Packaged renderer attempted; bundled LibreOffice executable unavailable |
 | Hosted Colab | Not executed on Google's hosted runtime; self-contained notebook and instructions supplied |
-| Docker / public hosting | Configuration supplied; image build and deployment not executed |
+| Docker build | Passed on Docker Desktop's Linux engine; trained models and built React assets included |
+| Container HTTP smoke test | Passed: dashboard HTML/assets, readiness, summary, filters, CSV export and live inference |
+| Windows/Linux consistency | Test confusion matrix and F1 reproduced in the container |
+| Public hosting | Not deployed |
 
 Windows sandbox restrictions blocked the socket used by the API test client and local Jupyter kernel. Both tests were rerun with approved unsandboxed execution. This was an environment restriction rather than a model/API defect. Notebook testing found a missing-parent import error in the local download branch; it was corrected and the complete notebook rerun successfully.
 
 The report PDF is the inspected reference layout. The editable DOCX is a review copy and needs a pagination check in Word before submission. No claim is made that it was visually inspected in native Word. The presentation is rendered and package-validated; native PowerPoint editing was not exercised. Test-library output included a Starlette deprecation warning; requests passed. Vite reported a bundle-size advisory for the chart library, not a failed build.
 
 No tests establish real-world leak accuracy or actual ROI. Those require independent field evidence.
+
+Container details are recorded in `DOCKER_SMOKE.json`. The temporary test container listened only on localhost port 8001 and was stopped after testing. The image remains available locally as `smart-water-project:323d546`. The Docker CLI required unsandboxed access to the local Docker engine.

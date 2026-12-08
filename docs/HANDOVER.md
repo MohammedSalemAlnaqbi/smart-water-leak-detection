@@ -13,7 +13,7 @@ Start with `README.md`. The transfer archive includes source, original and prepa
 7. Editable approximately 6,000-word report and inspected PDF: `docs/Final_Project_Report.docx`, `docs/Final_Project_Report.pdf`.
 8. Presentation and speaker notes: `docs/Presentation.pptx`; portable viewing copy: `docs/Presentation.pdf`.
 9. Demonstration instructions, model card, test record and client messages: `docs/`.
-10. Optional server deployment configuration: `Dockerfile`. No remote repository or deployment has been created.
+10. Server deployment configuration: `Dockerfile`, with a successful local Linux image build and container HTTP test. No remote repository or public deployment has been created.
 
 ## Before academic submission
 
@@ -46,3 +46,5 @@ What is the next improvement? Obtain real chronological sensor and maintenance d
 ## Deployment
 
 Keep the local single-server setup for presentation. If deployment is later requested, build and validate the Docker image on the target host, run a smoke test, and review access control before introducing any real sensor or customer data. React and FastAPI use one origin. This avoids a separate public frontend/API configuration.
+
+The image was successfully built and tested locally. To reproduce: `docker build -t smart-water-project:local .`, then `docker run --rm -p 127.0.0.1:8000:8000 smart-water-project:local`. Open http://127.0.0.1:8000. The temporary verification container has already been stopped. To recover the supplied Git history, run `git clone repository.bundle smart-water-repo` beside the extracted bundle. The full handover folder separately includes the trained model and production frontend, which are regenerated rather than tracked in Git.
