@@ -1,25 +1,39 @@
-"""Execute every notebook cell locally using the project's Python kernel."""
+"""Execute the notebook with the current Python, without installing a user kernel."""
 from pathlib import Path
+import json
 import os
 import shutil
+import sys
 import nbformat
 from nbclient import NotebookClient
-ROOT=Path(__file__).resolve().parents[1]
-scratch=ROOT/'tmp/notebook-run'
-scratch.mkdir(parents=True,exist_ok=True)
-raw=scratch/'data/raw';raw.mkdir(parents=True,exist_ok=True)
-for f in (ROOT/'data/raw').glob('*.csv'): shutil.copy2(f,raw/f.name)
-os.environ['WATER_NOTEBOOK_ROOT']=str(scratch)
-os.environ['IPYTHONDIR']=str(ROOT/'tmp/ipython')
-os.environ['JUPYTER_PATH']=str(ROOT/'.venv/share/jupyter')
-os.environ['JUPYTER_RUNTIME_DIR']=str(ROOT/'tmp/jupyter-runtime')
-Path(os.environ['JUPYTER_RUNTIME_DIR']).mkdir(exist_ok=True)
-nb=nbformat.read(ROOT/'colab/Smart_Water_Leak_Detection.ipynb',as_version=4)
-client=NotebookClient(nb,timeout=300,kernel_name='water-project',resources={'metadata':{'path':str(scratch)}})
-client.execute()
-nbformat.write(nb,ROOT/'colab/Smart_Water_Leak_Detection.executed.ipynb')
-import json
-local=json.loads((ROOT/'results/metrics.json').read_text())
-executed=json.loads((scratch/'results/metrics.json').read_text())
-assert local['test']==executed['test'], 'Notebook and local test metrics differ'
-print('All notebook cells executed without errors. Notebook and local metrics match exactly.')
+ROOT = Path(__file__).resolve().parents[1]
+
+def main():
+    scratch = ROOT / 'tmp/notebook-run'
+    raw = scratch / 'data/raw'
+    raw.mkdir(parents=True, exist_ok=True)
+    for source in (ROOT / 'data/raw').glob('*.csv'):
+        shutil.copy2(source, raw / source.name)
+    jupyter_data = ROOT / 'tmp/jupyter-data'
+    kernel = jupyter_data / 'kernels/water-project'
+    kernel.mkdir(parents=True, exist_ok=True)
+    (kernel / 'kernel.json').write_text(json.dumps({
+        'argv': [sys.executable, '-m', 'ipykernel_launcher', '-f', '{connection_file}'],
+        'display_name': 'Water project validation', 'language': 'python'
+    }), encoding='utf8')
+    os.environ['WATER_NOTEBOOK_ROOT'] = str(scratch)
+    os.environ['IPYTHONDIR'] = str(ROOT / 'tmp/ipython')
+    os.environ['JUPYTER_PATH'] = str(jupyter_data)
+    os.environ['JUPYTER_RUNTIME_DIR'] = str(ROOT / 'tmp/jupyter-runtime')
+    Path(os.environ['JUPYTER_RUNTIME_DIR']).mkdir(exist_ok=True)
+    notebook = nbformat.read(ROOT / 'colab/Smart_Water_Leak_Detection.ipynb', as_version=4)
+    NotebookClient(notebook, timeout=300, kernel_name='water-project',
+                   resources={'metadata': {'path': str(scratch)}}).execute()
+    nbformat.write(notebook, ROOT / 'colab/Smart_Water_Leak_Detection.executed.ipynb')
+    local = json.loads((ROOT / 'results/metrics.json').read_text())
+    executed = json.loads((scratch / 'results/metrics.json').read_text())
+    assert local['test'] == executed['test'], 'Notebook and local test metrics differ'
+    print('All notebook cells executed without errors. Notebook and local metrics match exactly.')
+
+if __name__ == '__main__':
+    main()

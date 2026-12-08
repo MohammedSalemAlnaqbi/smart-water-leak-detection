@@ -33,3 +33,5 @@ The report PDF is the inspected reference layout. The editable DOCX is a review 
 No tests establish real-world leak accuracy or actual ROI. Those require independent field evidence.
 
 Container details are recorded in `DOCKER_SMOKE.json`. The temporary test container listened only on localhost port 8001 and was stopped after testing. The image remains available locally as `smart-water-project:streamlit`. The Docker CLI required unsandboxed access to the local Docker engine.
+
+GitHub CI initially collected the standalone notebook runner as a pytest module and lacked its locally registered kernel. Test discovery now targets `tests/`; the notebook runner creates a temporary kernel specification using the current interpreter and executes as an explicit separate CI step.
