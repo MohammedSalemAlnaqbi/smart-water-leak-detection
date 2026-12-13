@@ -4,7 +4,7 @@ Python dependencies are recorded in `requirements-lock.txt`; core model versions
 
 | Check | Result |
 |---|---|
-| Python suite | 11 tests cover preparation, grouped splits, saved models, API requests and the Streamlit interface |
+| Python suite | 12 tests cover preparation, grouped splits, saved models, API requests and the Streamlit interface |
 | Streamlit | Model switching, filters, normal and possible-leak predictions, and training-range warnings tested; opening the app must not train models |
 | React | Unit test and production build verified |
 | Notebook | Executes data preparation, training, evaluation, charts and results export |
@@ -20,3 +20,5 @@ Run `python -m pytest -q` and `python scripts/test_notebook.py` for Python verif
 Model results measure agreement with synthetic labels. They do not establish field accuracy, prediction lead time, actual water savings or return on investment. A field pilot is required for operational claims.
 
 MAE verification checks hard-label errors rather than probability differences, validates all three models against confusion-matrix error counts, checks the API export and confirms the displayed MAE changes with the selected dashboard model.
+
+The dashboard reads current evidence files on reruns, so a hot deployment cannot retain a stale metric dictionary missing newly added fields. A regression test changes the loaded metric between reruns and checks that the displayed value updates.

@@ -1,5 +1,6 @@
 """Exercise the app with Streamlit's official test harness."""
 from pathlib import Path
+import json
 import pytest
 from streamlit.testing.v1 import AppTest
 from src.config import ROOT, FEATURES
@@ -13,6 +14,22 @@ def test_shared_prediction_contract():
     with pytest.raises(ValueError):predict_reading({**values,'Pressure_PSI':float('inf')})
     with pytest.raises(ValueError):predict_reading({**values,'extra':1})
     with pytest.raises(ValueError):load_model('invalid')
+
+def test_app_reads_updated_metrics(monkeypatch):
+    at=AppTest.from_file(str(ROOT/'app.py'),default_timeout=60).run()
+    assert at.metric[4].value=='0.00202'
+    read_text=Path.read_text
+    def updated_metrics(path,*args,**kwargs):
+        text=read_text(path,*args,**kwargs)
+        if path==ROOT/'results/metrics.json':
+            metrics=json.loads(text)
+            metrics['test']['xgboost']['mae']=.12345
+            return json.dumps(metrics)
+        return text
+    monkeypatch.setattr(Path,'read_text',updated_metrics)
+    at.run()
+    assert not at.exception
+    assert at.metric[4].value=='0.12345'
 
 def test_app_models_filters_and_form(monkeypatch):
     from sklearn.pipeline import Pipeline

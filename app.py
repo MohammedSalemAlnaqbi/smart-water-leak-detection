@@ -8,7 +8,6 @@ from src.predict import MODEL_LABELS, FEATURE_LIMITS, load_model, predict_readin
 
 st.set_page_config(page_title='Waterline | Smart water leak detection',layout='wide')
 
-@st.cache_data
 def load_evidence():
     return (json.loads((ROOT/'results/audit.json').read_text()),
             json.loads((ROOT/'results/metrics.json').read_text()),
