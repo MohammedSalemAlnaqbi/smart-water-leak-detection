@@ -6,7 +6,7 @@ An AIM 8920 research prototype using Python, XGBoost, an explanatory Colab noteb
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MohammedSalemAlnaqbi/smart-water-leak-detection/blob/main/colab/Smart_Water_Leak_Detection.ipynb)
 
-This repository is private. If Colab cannot open the GitHub link with your account, download the notebook and upload it at https://colab.research.google.com. It contains the full pipeline and needs no GitHub token.
+You can open the notebook using the Colab badge or download it and upload it at https://colab.research.google.com. It contains the full pipeline and needs no GitHub token.
 
 ## Quick start
 
@@ -36,9 +36,7 @@ data/raw/                 Original source CSVs
 data/processed/           Prepared modelling table
 models/                   Majority, decision-tree and XGBoost pipelines
 results/                  Metrics, predictions, charts, audit and cleaning log
-report/                   Editable report, PDF, slides and authored source
-docs/                     Data framework, tests and model card
-references/               Original supplied requirements and proposal
+docs/                     Data preparation, model card and verification
 tests/                    ML, API and Streamlit checks
 dashboard/                Supplementary React app
 water/                    React API and compatibility entry point
@@ -66,13 +64,13 @@ Training runs explicitly on CPU. Opening either dashboard only loads saved model
 - **Leak detection:** selected-model test metrics and a six-sensor prediction form.
 - **Model comparison:** majority/tree/XGBoost metrics, confusion matrix and XGBoost validation feature importance.
 - **Data explorer:** zone, split and prediction filters, threshold exploration, pressure/flow plot and CSV download.
-- **Methodology & documents:** data profile, cleaning log, research limits, report and notebook downloads.
+- **Methodology & notebook:** data profile, cleaning log, research limits and the reproducible notebook.
 
 The explorer threshold never rewrites fixed test metrics. The app neither retrains nor fetches a live sensor feed. Scores require human interpretation.
 
 ## Google Colab
 
-Upload `colab/Smart_Water_Leak_Detection.ipynb` and choose Runtime > Run all. CPU is sufficient. It downloads the public source if absent. If Kaggle blocks access, upload the supplied original CSVs to `water_project/data/raw/` in Colab's Files pane. The executed notebook provides the locally verified output. Hosted Colab execution still needs a check in the user's account.
+Upload `colab/Smart_Water_Leak_Detection.ipynb` and choose Runtime > Run all. CPU is sufficient. It downloads the public source if absent. If Kaggle blocks access, upload the supplied original CSVs to `water_project/data/raw/` in Colab's Files pane. The executed notebook provides the locally verified output. The notebook was also executed successfully in a hosted Colab CPU runtime.
 
 ## Dataset and results
 
@@ -104,7 +102,7 @@ python -m uvicorn water.api:app --host 127.0.0.1 --port 8000
 
 Open http://localhost:8000; API documentation is at `/docs`. For frontend development run `npm run dev` in `dashboard`; Vite proxies `/api` to port 8000. The API uses the same saved XGBoost model and shared inference function as Streamlit.
 
-## Tests and documents
+## Verification
 
 ```bash
 pip install -r requirements-dev.txt
@@ -114,10 +112,10 @@ npm test
 npm run build
 ```
 
-See the [test record](docs/TEST_RESULTS.md) and [handover](docs/HANDOVER.md). Generate the notebook with `python scripts/make_notebook.py`. `scripts/test_notebook.py` is a local helper requiring the `water-project` Jupyter kernel. Generate the report with `python scripts/build_report.py` after editing `report/report_source.md`. Slide authoring uses Codex's bundled Artifact Tool; the editable PPTX is supplied. `python -m water.pipeline` remains a compatibility training command.
+See the [test record](docs/TEST_RESULTS.md). Generate the notebook with `python scripts/make_notebook.py` and verify it with `python scripts/test_notebook.py`. The verifier uses the current Python interpreter and a temporary Jupyter kernel. `python -m water.pipeline` remains a compatibility training command.
 
 ## Deployment
 
 For Streamlit Community Cloud, connect an authorized GitHub account, select this repository, branch `main`, entry point `app.py` and Python 3.12. Dependencies, original data, saved models and results are included. No application API keys are required. Keep GitHub publishing credentials out of source, URLs, notebook cells and Streamlit secrets.
 
-The Dockerfile supplies the optional React/API deployment. Run `docker build -t smart-water-project:local .` then `docker run --rm -p 127.0.0.1:8000:8000 smart-water-project:local`. No public hosting is claimed until deployment is verified. Actual infrastructure integration needs appropriate access control, HTTPS, input monitoring and operational review. Only load trusted model files.
+The Dockerfile supplies the optional React/API deployment. Run `docker build -t smart-water-project:local .` then `docker run --rm -p 127.0.0.1:8000:8000 smart-water-project:local`. The Streamlit dashboard is available at https://smart-water-leak-detection-uae.streamlit.app/. Actual infrastructure integration needs appropriate access control, HTTPS, input monitoring and operational review. Only load trusted model files.

@@ -21,6 +21,7 @@ def test_app_models_filters_and_form(monkeypatch):
     at=AppTest.from_file(str(ROOT/'app.py'),default_timeout=60).run()
     assert not at.exception
     assert len(at.tabs)==4
+    assert at.tabs[3].label=='Methodology & notebook'
     assert at.metric[0].value=='98.53%'
     at.selectbox(key='model').select('Decision tree').run()
     assert not at.exception

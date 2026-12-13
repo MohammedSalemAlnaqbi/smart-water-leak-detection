@@ -4,5 +4,3 @@ httpx
 nbformat
 nbclient
 ipykernel
-python-docx
-reportlab

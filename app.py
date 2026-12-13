@@ -41,7 +41,7 @@ except (FileNotFoundError,ValueError) as error:
 st.sidebar.markdown('**Data:** 5,000 rows / 13 source columns / 6 model inputs')
 st.sidebar.caption('Synthetic pipeline sensors. No timestamps, live feed or seven-month history.')
 st.sidebar.markdown('[Dataset source](https://www.kaggle.com/datasets/talha97s/smart-water-leak-detection-dataset)')
-detection,comparison,explorer,method=st.tabs(['Leak detection','Model comparison','Data explorer','Methodology & documents'])
+detection,comparison,explorer,method=st.tabs(['Leak detection','Model comparison','Data explorer','Methodology & notebook'])
 with detection:
     st.subheader(f'{model_label}: held-out test performance')
     score=metrics['test'][model_name]
@@ -113,10 +113,7 @@ with method:
     st.dataframe(pd.DataFrame(audit['profile']),width='stretch',hide_index=True)
     st.subheader('Cleaning log')
     st.dataframe(pd.DataFrame(audit['cleaning_log']),width='stretch',hide_index=True)
-    st.subheader('Project documents')
-    for filename,label in [('Final_Project_Report.pdf','Download report PDF'),('Final_Project_Report.docx','Download editable report'),('Presentation.pptx','Download presentation')]:
-        path=ROOT/'report'/filename
-        if path.exists():st.download_button(label,path.read_bytes(),file_name=filename)
+    st.subheader('Reproduce the analysis')
     notebook=ROOT/'colab/Smart_Water_Leak_Detection.ipynb'
     if notebook.exists():st.download_button('Download Colab notebook',notebook.read_bytes(),file_name=notebook.name)
-    st.caption('Run the self-contained notebook in Google Colab with a CPU runtime. Review document interpretation and Word pagination before submission.')
+    st.caption('Run the self-contained notebook in Google Colab with a CPU runtime to reproduce data preparation, training and evaluation.')

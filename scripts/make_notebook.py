@@ -72,7 +72,7 @@ code('''saved = joblib.load(PROJECT/'models/xgboost.joblib')
 reading = pd.DataFrame([[60,80,100,3,2000,3000]], columns=FEATURES)
 score = float(saved['model'].predict_proba(reading)[0,1])
 print({'model_score':score, 'possible_leak':score >= saved['threshold'], 'threshold':saved['threshold']})'''),
-md('## 9. Download the results\nDownload the archive using the Colab link. It contains prepared data, model, predictions, figures and the cleaning log. The React dashboard is supplied separately in the project handover.'),
+md('## 9. Download the results\nDownload the archive using the Colab link. It contains prepared data, model, predictions, figures and the cleaning log. The optional React dashboard is in the `dashboard/` directory.'),
 code('''import shutil
 archive = shutil.make_archive(str(PROJECT.parent/'water_results'), 'zip', PROJECT)
 try:
