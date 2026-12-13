@@ -60,8 +60,8 @@ display(pd.DataFrame(cleaning_log))
 display(raw[TARGET].value_counts().rename(index={0:'No leak',1:'Leak'}))'''),
 md('## 6. Prepare, train and test the models\nUse approximately 60% training, 20% validation and 20% test, separated by complete location code. Fit imputation only on training data. Compare a majority baseline, a depth-three decision tree and XGBoost. Choose the XGBoost threshold using validation F1, then evaluate once on the test set. No time split is possible because the source has no dates.'),
 code('def run(root=ROOT):'+runbody+'\naudit, metrics = run(PROJECT)'),
-md('## 7. Read the results\nPrecision measures how many alerts match leak labels. Recall measures how many leak labels are detected. Report the simple model even when it beats XGBoost. High scores on rule-generated labels do not prove field accuracy.'),
-code('''display(pd.DataFrame(metrics['test']).T[['precision','recall','f1','false_positive_rate','accuracy','rows']])
+md('## 7. Read the results\nMAE compares predicted 0/1 labels against known labels. It equals the fraction of incorrect predictions; lower is better. It is calculated on final labels, not probability scores. Precision measures how many alerts match leak labels. Recall measures how many leak labels are detected. Report the simple model even when it beats XGBoost. High scores on rule-generated labels do not prove field accuracy.'),
+code('''display(pd.DataFrame(metrics['test']).T[['mae','precision','recall','f1','false_positive_rate','accuracy','rows']])
 display(pd.DataFrame(metrics['feature_importance']))
 print('Validation winner:', metrics['validation_winner'])
 from IPython.display import Image, display

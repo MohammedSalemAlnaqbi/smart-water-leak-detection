@@ -24,3 +24,5 @@ The majority baseline has 93.12% accuracy and zero recall. Flow and pressure dom
 Limitations: no timestamp, duration, confirmed event, repair, real DEWA data, building type or actual financial outcome. Location groups are simulated. No stress-test of sensor drift or real unseen leak mechanisms. No actual water volume saved can be calculated from un-timed L/min readings.
 
 Operational use requires authorized representative data, engineering verification of sensors and units, future-period evaluation, event-level ground truth, calibration if probabilities are needed and a staffed investigation process. No automatic valves, customer notifications, live feeds or work orders are implemented.
+
+MAE is evaluated on thresholded 0/1 predictions using the same held-out test records for all models. It equals (false alerts + missed leak labels) / number of records. Lower is better. Test MAE: majority 68/989 = 0.06876; decision tree 1/989 = 0.00101; XGBoost 2/989 = 0.00202. MAE is an evaluation metric; XGBoost still trains with log loss and selects its alert threshold using validation F1.

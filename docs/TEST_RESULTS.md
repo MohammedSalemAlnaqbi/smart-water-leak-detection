@@ -4,7 +4,7 @@ Python dependencies are recorded in `requirements-lock.txt`; core model versions
 
 | Check | Result |
 |---|---|
-| Python suite | 9 tests cover preparation, grouped splits, saved models, API requests and the Streamlit interface |
+| Python suite | 11 tests cover preparation, grouped splits, saved models, API requests and the Streamlit interface |
 | Streamlit | Model switching, filters, normal and possible-leak predictions, and training-range warnings tested; opening the app must not train models |
 | React | Unit test and production build verified |
 | Notebook | Executes data preparation, training, evaluation, charts and results export |
@@ -18,3 +18,5 @@ The methodology tab provides the data profile, cleaning log and notebook downloa
 Run `python -m pytest -q` and `python scripts/test_notebook.py` for Python verification. Run `npm test` and `npm run build` in `dashboard/` for the optional React interface. GitHub Actions runs these checks on pushes and pull requests.
 
 Model results measure agreement with synthetic labels. They do not establish field accuracy, prediction lead time, actual water savings or return on investment. A field pilot is required for operational claims.
+
+MAE verification checks hard-label errors rather than probability differences, validates all three models against confusion-matrix error counts, checks the API export and confirms the displayed MAE changes with the selected dashboard model.

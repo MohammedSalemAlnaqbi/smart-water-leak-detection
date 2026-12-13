@@ -6,6 +6,7 @@
     "f1": 1.0,
     "false_positive_rate": 0.0,
     "accuracy": 1.0,
+    "mae": 0.0,
     "roc_auc": 1.0,
     "average_precision": 0.9999999999999998,
     "confusion_matrix": [
@@ -28,6 +29,7 @@
     "f1": 1.0,
     "false_positive_rate": 0.0,
     "accuracy": 1.0,
+    "mae": 0.0,
     "roc_auc": 1.0,
     "average_precision": 0.9999999999999998,
     "confusion_matrix": [
@@ -50,6 +52,7 @@
     "f1": 0.8571428571428571,
     "false_positive_rate": 0.015151515151515152,
     "accuracy": 0.9855072463768116,
+    "mae": 0.014492753623188406,
     "roc_auc": 1.0,
     "average_precision": 1.0,
     "confusion_matrix": [
@@ -72,6 +75,7 @@
     "f1": 0.9787234042553191,
     "false_positive_rate": 0.0,
     "accuracy": 0.99581589958159,
+    "mae": 0.0041841004184100415,
     "roc_auc": 1.0,
     "average_precision": 1.0000000000000002,
     "confusion_matrix": [
@@ -94,6 +98,7 @@
     "f1": 1.0,
     "false_positive_rate": 0.0,
     "accuracy": 1.0,
+    "mae": 0.0,
     "roc_auc": 1.0,
     "average_precision": 1.0,
     "confusion_matrix": [

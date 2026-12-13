@@ -23,11 +23,16 @@ def test_app_models_filters_and_form(monkeypatch):
     assert len(at.tabs)==4
     assert at.tabs[3].label=='Methodology & notebook'
     assert at.metric[0].value=='98.53%'
+    assert at.metric[4].label=='MAE (0/1)'
+    assert at.metric[4].value=='0.00202'
+    assert 'mae' in at.dataframe[0].value.columns
     at.selectbox(key='model').select('Decision tree').run()
     assert not at.exception
     assert at.metric[1].value=='100.00%'
+    assert at.metric[4].value=='0.00101'
     at.selectbox(key='model').select('Majority baseline').run()
     assert at.metric[1].value=='0.00%'
+    assert at.metric[4].value=='0.06876'
     at.selectbox(key='model').select('XGBoost').run()
     at.selectbox(key='zone').select('Zone_1').run()
     at.selectbox(key='status').select('Possible leak').run()

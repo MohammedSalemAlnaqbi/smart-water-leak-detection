@@ -10,6 +10,7 @@
       "f1": 0.0,
       "false_positive_rate": 0.0,
       "accuracy": 0.93,
+      "mae": 0.07,
       "roc_auc": 0.5,
       "average_precision": 0.07,
       "confusion_matrix": [
@@ -31,6 +32,7 @@
       "f1": 0.9929078014184397,
       "false_positive_rate": 0.001075268817204301,
       "accuracy": 0.999,
+      "mae": 0.001,
       "roc_auc": 0.9994623655913978,
       "average_precision": 0.9859154929577465,
       "confusion_matrix": [
@@ -52,6 +54,7 @@
       "f1": 0.9928057553956835,
       "false_positive_rate": 0.0,
       "accuracy": 0.999,
+      "mae": 0.001,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [
@@ -75,6 +78,7 @@
       "f1": 0.0,
       "false_positive_rate": 0.0,
       "accuracy": 0.9312436804853387,
+      "mae": 0.06875631951466127,
       "roc_auc": 0.5,
       "average_precision": 0.06875631951466127,
       "confusion_matrix": [
@@ -96,6 +100,7 @@
       "f1": 0.9927007299270073,
       "false_positive_rate": 0.0010857763300760044,
       "accuracy": 0.9989888776541962,
+      "mae": 0.0010111223458038423,
       "roc_auc": 0.999457111834962,
       "average_precision": 0.9855072463768116,
       "confusion_matrix": [
@@ -117,6 +122,7 @@
       "f1": 0.9852941176470589,
       "false_positive_rate": 0.0010857763300760044,
       "accuracy": 0.9979777553083923,
+      "mae": 0.0020222446916076846,
       "roc_auc": 0.9999840327010283,
       "average_precision": 0.999786871270247,
       "confusion_matrix": [
@@ -141,6 +147,7 @@
       "f1": 0.0,
       "false_positive_rate": 0.0,
       "accuracy": 0.93,
+      "mae": 0.07,
       "roc_auc": 0.5,
       "average_precision": 0.07,
       "confusion_matrix": [
@@ -163,6 +170,7 @@
       "f1": 0.9929078014184397,
       "false_positive_rate": 0.001075268817204301,
       "accuracy": 0.999,
+      "mae": 0.001,
       "roc_auc": 0.9994623655913978,
       "average_precision": 0.9859154929577465,
       "confusion_matrix": [
@@ -185,6 +193,7 @@
       "f1": 0.9859154929577465,
       "false_positive_rate": 0.002150537634408602,
       "accuracy": 0.998,
+      "mae": 0.002,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [
@@ -207,6 +216,7 @@
       "f1": 0.9859154929577465,
       "false_positive_rate": 0.002150537634408602,
       "accuracy": 0.998,
+      "mae": 0.002,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [
@@ -229,6 +239,7 @@
       "f1": 0.9859154929577465,
       "false_positive_rate": 0.002150537634408602,
       "accuracy": 0.998,
+      "mae": 0.002,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [
@@ -251,6 +262,7 @@
       "f1": 0.9857142857142858,
       "false_positive_rate": 0.001075268817204301,
       "accuracy": 0.998,
+      "mae": 0.002,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [
@@ -273,6 +285,7 @@
       "f1": 0.9928057553956835,
       "false_positive_rate": 0.0,
       "accuracy": 0.999,
+      "mae": 0.001,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [
@@ -295,6 +308,7 @@
       "f1": 0.9928057553956835,
       "false_positive_rate": 0.0,
       "accuracy": 0.999,
+      "mae": 0.001,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [
@@ -317,6 +331,7 @@
       "f1": 0.9928057553956835,
       "false_positive_rate": 0.0,
       "accuracy": 0.999,
+      "mae": 0.001,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [
@@ -339,6 +354,7 @@
       "f1": 0.9928057553956835,
       "false_positive_rate": 0.0,
       "accuracy": 0.999,
+      "mae": 0.001,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [
@@ -361,6 +377,7 @@
       "f1": 0.9928057553956835,
       "false_positive_rate": 0.0,
       "accuracy": 0.999,
+      "mae": 0.001,
       "roc_auc": 0.9999846390168972,
       "average_precision": 0.9997987927565393,
       "confusion_matrix": [

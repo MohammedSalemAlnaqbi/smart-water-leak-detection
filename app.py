@@ -45,11 +45,13 @@ detection,comparison,explorer,method=st.tabs(['Leak detection','Model comparison
 with detection:
     st.subheader(f'{model_label}: held-out test performance')
     score=metrics['test'][model_name]
-    for column,(label,value) in zip(st.columns(4),[
+    for column,(label,value) in zip(st.columns(5),[
         ('Precision',f"{score['precision']:.2%}"),('Recall',f"{score['recall']:.2%}"),
-        ('F1',f"{score['f1']:.4f}"),('False-positive rate',f"{score['false_positive_rate']:.3%}")]):
+        ('F1',f"{score['f1']:.4f}"),('False-positive rate',f"{score['false_positive_rate']:.3%}"),
+        ('MAE (0/1)',f"{score['mae']:.5f}")]):
         column.metric(label,value)
     st.caption('989 held-out records. Test metrics remain fixed when explorer filters change.')
+    st.caption('MAE compares predicted 0/1 labels with known labels: it is the fraction of incorrect predictions. Lower is better.')
     st.info('A model alert suggests investigation. Synthetic-label agreement does not prove a physical leak or real DEWA performance.')
     st.subheader('Try one sensor reading')
     labels=['Pressure (PSI)','Flow rate (L/min)','Temperature (C)','Vibration (mm/s)','Pump speed (RPM)','Operating hours']
@@ -69,9 +71,10 @@ with detection:
 
 with comparison:
     st.subheader('Models evaluated on the same held-out records')
-    table=pd.DataFrame(metrics['test']).T[['precision','recall','f1','false_positive_rate','accuracy','rows']]
-    st.dataframe(table.round(4),width='stretch')
+    table=pd.DataFrame(metrics['test']).T[['mae','precision','recall','f1','false_positive_rate','accuracy','rows']]
+    st.dataframe(table.round(5),width='stretch')
     st.caption('Precision, recall, false-positive rate and accuracy are fractions in this table.')
+    st.caption('MAE uses the same held-out records for every model. Lower is better; 0 means no incorrect predictions.')
     chart=table.reset_index(names='Model').melt(id_vars='Model',value_vars=['precision','recall','f1'],var_name='Metric',value_name='Score')
     st.altair_chart(alt.Chart(chart).mark_bar().encode(x=alt.X('Model:N',axis=alt.Axis(labelAngle=0)),y=alt.Y('Score:Q',scale=alt.Scale(domain=[0,1])),color='Metric:N',xOffset='Metric:N',tooltip=['Model','Metric','Score']).properties(height=300),width='stretch')
     st.write('Validation winner: **decision tree**. The simpler tree also performs slightly better on this test set; XGBoost remains the requested main candidate.')

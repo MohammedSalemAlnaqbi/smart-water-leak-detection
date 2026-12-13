@@ -42,6 +42,21 @@ def test_metric_meanings():
     result=evaluate([0,0,1,1],[.1,.9,.2,.8])
     assert result['confusion_matrix']==[[1,1],[1,1]]
     assert result['precision']==result['recall']==result['false_positive_rate']==.5
+    assert result['mae']==.5
+
+def test_mae_uses_thresholded_labels():
+    y=[0,1,0,1]
+    probabilities=[.1,.9,.2,.8]
+    assert evaluate(y,probabilities)['mae']==0
+    assert evaluate(y,probabilities,threshold=.95)['mae']==.5
+
+def test_exported_mae_matches_error_counts():
+    metrics=json.loads((ROOT/'results/metrics.json').read_text())
+    for split in ['validation','test']:
+        for result in metrics[split].values():
+            cm=result['confusion_matrix']
+            assert result['mae']==pytest.approx((cm[0][1]+cm[1][0])/result['rows'])
+            assert result['mae']==pytest.approx(1-result['accuracy'])
 
 def test_saved_predictions_reproduce_model(raw):
     import joblib
@@ -53,6 +68,7 @@ def test_api_predict_filter_export_and_validation(raw):
     c=TestClient(app)
     assert c.get('/api/health').json()['model_ready']
     assert c.get('/api/summary').json()['audit']['raw_rows']==5000
+    assert c.get('/api/summary').json()['metrics']['test']['xgboost']['mae']==pytest.approx(2/989)
     r=c.get('/api/records',params={'zone':'Zone_1','split':'test','status':'alert','threshold':.5}).json()
     assert all(x['Zone']=='Zone_1' and x['split']=='test' and x['predicted_leak']==1 for x in r['records'])
     assert c.get('/api/records?threshold=2').status_code==422

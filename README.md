@@ -80,11 +80,13 @@ Source: [Talha97s, Kaggle Smart Water Leak Detection Dataset](https://www.kaggle
 
 Inputs are pressure, flow, temperature, vibration, RPM and operating hours. Location identifiers/coordinates and the target are excluded. Complete simulated location codes stay separate across 3,011 training, 1,000 validation and 989 test records.
 
-| Model | Precision | Recall | F1 | False alerts | Missed leak labels |
-|---|---:|---:|---:|---:|---:|
-| Majority | 0% | 0% | 0 | 0 | 68 |
-| Decision tree | 98.55% | 100% | 0.9927 | 1 | 0 |
-| XGBoost | 98.53% | 98.53% | 0.9853 | 1 | 1 |
+| Model | MAE (0/1) | Precision | Recall | F1 | False alerts | Missed leak labels |
+|---|---:|---:|---:|---:|---:|---:|
+| Majority | 0.06876 | 0% | 0% | 0 | 0 | 68 |
+| Decision tree | 0.00101 | 98.55% | 100% | 0.9927 | 1 | 0 |
+| XGBoost | 0.00202 | 98.53% | 98.53% | 0.9853 | 1 | 1 |
+
+MAE is the mean absolute difference between known and predicted 0/1 labels. For this binary task, it equals the fraction of incorrect predictions (1 minus accuracy); lower is better. All models use the same test records and their validation-selected thresholds. It is not an error in water volume or a probability-calibration score.
 
 The tree wins validation and performs slightly better on test. These results measure synthetic-label agreement, not field accuracy, future lead time, DEWA performance or measured ROI.
 

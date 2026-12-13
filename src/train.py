@@ -20,7 +20,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.dummy import DummyClassifier
 from sklearn.metrics import (precision_score, recall_score, f1_score, confusion_matrix,
-                            roc_auc_score, average_precision_score, accuracy_score)
+                            roc_auc_score, average_precision_score, accuracy_score, mean_absolute_error)
 from sklearn.inspection import permutation_importance
 from xgboost import XGBClassifier
 
@@ -35,6 +35,7 @@ def evaluate(y, probabilities, threshold=.5):
             'f1': float(f1_score(y, pred, zero_division=0)),
             'false_positive_rate': float(fp/(fp+tn)) if fp+tn else 0.,
             'accuracy': float(accuracy_score(y, pred)),
+            'mae': float(mean_absolute_error(y, pred)),
             'roc_auc': float(roc_auc_score(y, probabilities)),
             'average_precision': float(average_precision_score(y, probabilities)),
             'confusion_matrix': [[int(tn), int(fp)], [int(fn), int(tp)]],
